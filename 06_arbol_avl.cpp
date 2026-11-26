@@ -32,7 +32,7 @@
 //
 //        LL:                          tras rotar a la derecha:
 //            z                              y
-//           /                              / \
+//           /                              / \ .
 //          y              -->             x   z
 //         /
 //        x
@@ -154,7 +154,8 @@ private:
                 // TODO: dos lineas, simetricas al caso RL de abajo:
                 //   1. n->izq = rotarIzquierda(n->izq);
                 //   2. return rotarDerecha(n);
-                return n;   // <-- de momento no reequilibra nada: a completar
+                n->izq = rotarIzquierda(n->izq);
+                return rotarDerecha(n);
             }
         }
 

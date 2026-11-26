@@ -151,7 +151,7 @@ private:
         return n;
     }
 
-    static Nodo* borrarEn(Nodo* n, int valor, bool& borrado) {
+    static Nodo* borrarEn(Nodo* n, int v, bool& borrado) {
         // TODO: implementar los tres casos descritos arriba.
         // Pistas:
         //   - Si n == nullptr, no estaba: devolver nullptr (borrado se queda false).
@@ -161,7 +161,41 @@ private:
         //   - Si valor == n->valor, AQUI hay que borrar n: mira los tres casos.
         //     Para el caso 3, una funcion auxiliar que encuentre el minimo de
         //     un subarbol (bajar siempre por la izquierda) es lo que hace falta.
+        
+        //Primero buscamos el valor
+        if (n==nullptr) return nullptr;
+        if (v < n->valor){
+            n->izq = borrarEn(n->izq, v, borrado);
+            return n;
+        }
+        if (v > n->valor){
+            n->der = borrarEn(n->der, v, borrado);
+            return n;
+        }
+        // En este punto ya v == n->valor (hemos encontrado el valor)
+        // Borramos resolviendo casos 1 y 2 (es hoja o tiene solo un hijo) devolveria nullptr en caso 1, y el hijo en caso 2
+        borrado = true;
+        if (n->izq == nullptr){ // no tiene hijo izqdo
+            Nodo* h = n->der;
+            delete n;
+            return h;
+        }
+        
+        if (n->der == nullptr){ // no tiene hijo dcho
+            Nodo* h = n->izq;
+            delete n;
+            return h;
+        }
+
+        //Caso 3: Tiene 2 hijos
+        Nodo* s = n->der;
+        while (s->izq) s = s->izq;
+        n->valor = s->valor;
+        n->der = borrarEn(n->der, s->valor, borrado);
         return n;
+        
+
+
     }
 
     static void inordenEn(Nodo* n, std::vector<int>& salida) {
